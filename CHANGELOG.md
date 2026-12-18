@@ -120,6 +120,7 @@
 - `craft-spinner` now stops rotating when reduced motion is preferred, and shows the control panel’s focus ring when focused. ([#21873](https://github.com/craftcms/cms/pull/21873))
 - Fixed a bug where moving a folder in the Assets index could permanently delete files that failed to move. ([#21787](https://github.com/craftcms/cms/issues/21787), [#21875](https://github.com/craftcms/cms/pull/21875))
 - Fixed a bug where the body of a GET or HEAD request could select an action. ([#21847](https://github.com/craftcms/cms/pull/21847))
+- Fixed a bug where Link fields’ advanced attributes couldn’t be set via GraphQL or MCP, and MCP updates cleared them. ([#21800](https://github.com/craftcms/cms/issues/21800), [#21889](https://github.com/craftcms/cms/pull/21889))
 - Fixed a PHP error that broke every Artisan command on Laravel 13.47 and later. ([#21756](https://github.com/craftcms/cms/pull/21756))
 - Fixed a bug where drafts could be applied, and elements reverted to revisions, while another request was saving the element. ([#21424](https://github.com/craftcms/cms/discussions/21424), [#21720](https://github.com/craftcms/cms/pull/21720))
 - Fixed a bug where drafts and revisions of archived elements didn’t load their canonical elements. ([#21720](https://github.com/craftcms/cms/pull/21720))
@@ -268,6 +269,12 @@
 - Fixed a bug where MCP tools could silently drop or delete nested elements in fields other than Matrix, such as Neo. ([#21779](https://github.com/craftcms/cms/issues/21779), [#21795](https://github.com/craftcms/cms/pull/21795))
 - Fixed an error that could occur when applying project config changes that removed a field along with plugin config that depended on it. ([#21792](https://github.com/craftcms/cms/issues/21792), [#21840](https://github.com/craftcms/cms/pull/21840))
 - Fixed a bug where deleting a row in a table field focused the table’s last row. ([#21775](https://github.com/craftcms/cms/issues/21775), [#21778](https://github.com/craftcms/cms/pull/21778))
+- Fixed a bug where `queue:listen` workers held idle database connections. ([#21887](https://github.com/craftcms/cms/pull/21887))
+- Fixed a bug where control panel notifications with links, such as “Entry saved.” with the entry’s chip, didn’t close on their own. ([#21799](https://github.com/craftcms/cms/issues/21799), [#21883](https://github.com/craftcms/cms/pull/21883))
+- Fixed a bug where Codeception could exit with status 0 if a PHP error occurred while Craft was warming up the test application. ([#21776](https://github.com/craftcms/cms/issues/21776))
+- Fixed a bug where the queue runner script was truncated when `sendContentLengthHeader` was enabled. ([#21797](https://github.com/craftcms/cms/issues/21797), [#21886](https://github.com/craftcms/cms/pull/21886))
+- Fixed an error that occurred when displaying chips for elements or components whose `getStatus()` method returned `null`. ([#21780](https://github.com/craftcms/cms/issues/21780), [#21884](https://github.com/craftcms/cms/pull/21884))
+- Fixed a bug where the authenticated MCP server’s setup page didn’t warn when Craft was missing OAuth signing keys. ([#21801](https://github.com/craftcms/cms/issues/21801), [#21885](https://github.com/craftcms/cms/pull/21885))
 
 ## 6.0.0-beta.4 - 2026-12-10
 
